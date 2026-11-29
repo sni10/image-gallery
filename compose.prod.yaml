@@ -65,10 +65,11 @@ services:
       - renews_media:/srv/renews-media:ro
       - /srv/dzen/caddy:/etc/caddy/sites/dzen:ro  # comments: dzen-test-back, /srv/dzen
       - dzen_media:/srv/dzen-media:ro
+      - /srv/stat-dash/caddy:/etc/caddy/sites/stat-dash:ro  # stat-dash: rendered by its deploy.sh
     networks:
       default:
         aliases: [api.artai.win]  # the front container reaches the API via Caddy without leaving the server
-      edge: {}  # renews-app, renews-front, dzen-app, dzen-front
+      edge: {}  # renews-app, renews-front, dzen-app, dzen-front, stat-dash-web
     depends_on:
       - app
       - front
