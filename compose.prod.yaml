@@ -60,13 +60,15 @@ services:
       - static:/srv/static:ro
       - caddy_data:/data
       - caddy_config:/config
-      # Other sites on this server (renews.me: repo agregator-backend, /srv/renews): their Caddy files and images
-      - /srv/renews/caddy:/etc/caddy/sites:ro
+      # Other sites on this server, each from its own repo: Caddy files and media, read-only
+      - /srv/renews/caddy:/etc/caddy/sites/renews:ro  # renews.me: agregator-backend, /srv/renews
       - renews_media:/srv/renews-media:ro
+      - /srv/dzen/caddy:/etc/caddy/sites/dzen:ro  # comments: dzen-test-back, /srv/dzen
+      - dzen_media:/srv/dzen-media:ro
     networks:
       default:
         aliases: [api.artai.win]  # the front container reaches the API via Caddy without leaving the server
-      edge: {}  # renews-app, renews-front
+      edge: {}  # renews-app, renews-front, dzen-app, dzen-front
     depends_on:
       - app
       - front
@@ -110,7 +112,9 @@ volumes:
   beszel_agent_data:
   renews_media:
     external: true  # created by the renews stack (docker volume create renews_media)
+  dzen_media:
+    external: true  # created by the comments stack (/srv/dzen)
 
 networks:
   edge:
-    external: true  # docker network create edge: shared with the renews stack
+    external: true  # docker network create edge: shared with the renews and comments stacks

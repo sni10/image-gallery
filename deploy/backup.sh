@@ -5,7 +5,7 @@
 # Restore: DEPLOY.md, "Восстановление из бэкапа".
 set -euo pipefail
 
-SERVER=${DEPLOY_SERVER:-deploy@198.98.52.9}
+SERVER=${DEPLOY_SERVER:-deploy@185.233.44.60}
 DIR=${DEPLOY_DIR:-/srv/artai}
 OUT=${1:-/c/backups/artai/$(date +%F)}
 

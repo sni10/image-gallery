@@ -143,5 +143,7 @@ Disallow: /
 	}
 }
 
-# Other sites on this server, each from its own repo: renews.me = agregator-backend/deploy/caddy/renews.caddy
-import /etc/caddy/sites/*.caddy
+# Other sites on this server, each from its own repo: renews.me = agregator-backend/deploy/caddy/renews.caddy,
+# comments = dzen-test-back/deploy/caddy/comments.caddy
+import /etc/caddy/sites/renews/*.caddy
+import /etc/caddy/sites/dzen/*.caddy
